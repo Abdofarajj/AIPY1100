@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AIPY 1100 — خطة الأيام الستة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07070b;
+    --ink:#f5f5f7;
+    --muted:#9a9aa6;
+    --line:rgba(255,255,255,.09);
+    --accent:#7c5cff;
+    --accent-2:#22d3ee;
+    --warn:#f5a524;
+    --card:rgba(255,255,255,.04);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.7}
+  .wrap{max-width:1100px;margin:0 auto;padding:56px 24px 120px}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    border:1px solid var(--line);border-radius:24px;
+    padding:56px 48px;
+    background:
+      radial-gradient(900px 400px at 100% -10%, rgba(124,92,255,.25), transparent 60%),
+      radial-gradient(700px 400px at -10% 110%, rgba(34,211,238,.15), transparent 60%),
+      linear-gradient(180deg,#0d0d15,#08080d);
+    overflow:hidden;
+  }
+  .kicker{font-size:12px;letter-spacing:.25em;color:var(--accent-2);font-weight:700;margin-bottom:18px}
+  .hero h1{margin:0 0 14px;font-size:48px;line-height:1.15;letter-spacing:-.01em;font-weight:700}
+  .hero p{margin:0;font-size:19px;color:var(--muted);max-width:720px}
+  .meta{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);
+    border-radius:999px;background:var(--card);font-size:13px;color:#dcdce4}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+  /* DAY CARD */
+  .day{
+    margin-top:28px;
+    border:1px solid var(--line);border-radius:22px;
+    background:linear-gradient(180deg,#0c0c14,#08080d);
+    overflow:hidden;
+  }
+  .day-head{
+    padding:24px 32px;
+    display:flex;align-items:center;gap:18px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(124,92,255,.10),transparent);
+  }
+  .badge{
+    flex:0 0 auto;
+    width:54px;height:54px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:18px;
+    background:linear-gradient(180deg,rgba(124,92,255,.35),rgba(124,92,255,.1));
+    border:1px solid rgba(124,92,255,.5);
+  }
+  .day-head h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}
+  .day-head .subtitle{margin-top:4px;color:var(--muted);font-size:14px}
+
+  .day-body{padding:28px 32px 32px;display:grid;gap:22px}
+  @media(min-width:880px){.day-body{grid-template-columns:1.4fr 1fr}}
+
+  .block{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card)}
+  .block h3{margin:0 0 12px;font-size:13px;letter-spacing:.18em;color:var(--accent-2);
+    text-transform:uppercase;font-weight:700}
+  .block ul{margin:0;padding-inline-start:20px;color:#d8d8e0;font-size:15px;line-height:1.9}
+  .block ul li{margin-bottom:4px}
+  .block.idea{background:linear-gradient(180deg,rgba(124,92,255,.18),rgba(124,92,255,.04));
+    border-color:rgba(124,92,255,.4)}
+  .block.idea h3{color:#c9bbff}
+  .block.idea p{margin:0;font-size:16px;color:#fff;font-weight:500}
+  .block.tone{background:linear-gradient(180deg,rgba(34,211,238,.12),rgba(34,211,238,.02));
+    border-color:rgba(34,211,238,.3)}
+  .block.tone h3{color:#9ce7f5}
+  .block.tone p{margin:0;font-style:italic;color:#fff;font-size:16px}
+  .block.warn{background:linear-gradient(180deg,rgba(245,165,36,.12),rgba(245,165,36,.02));
+    border-color:rgba(245,165,36,.35)}
+  .block.warn h3{color:#fbd292}
+
+  .mini{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 12px;border-radius:999px;font-size:13px;
+    background:rgba(34,211,238,.12);color:#9ce7f5;border:1px solid rgba(34,211,238,.3);
+    margin-top:8px;
+  }
+
+  /* footer */
+  .foot{margin-top:48px;text-align:center;color:var(--muted);font-size:13px}
+
+  @media print{
+    body{background:#fff;color:#000}
+    .hero,.day{break-inside:avoid;page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="kicker">AIPY 1100 · خطة ستة أيام</div>
+    <h1>من الصفر إلى أول نظام ذكاء اصطناعي</h1>
+    <p>أساسيات بايثون والذكاء التطبيقي — منهج عملي مبني على التفكير المنظومي لا على الحفظ.</p>
+    <div class="meta">
+      <span class="pill"><span class="dot"></span> ٦ أيام</span>
+      <span class="pill"><span class="dot"></span> مشروع تطبيقي يومي</span>
+      <span class="pill"><span class="dot"></span> تركيز على البرمجة الدفاعية</span>
+      <span class="pill"><span class="dot"></span> مشروع ختامي: مولّد وصفات ذكي</span>
+    </div>
+  </section>
+
+  <!-- DAY 1 -->
+  <section class="day">
+    <div class="day-head">
+      <div class="badge">١</div>
+      <div>
+        <h2>نموذج التنفيذ والتفكير المنضبط</h2>
+        <div class="subtitle">كيف تنفّذ بايثون الكود فعلاً — سطراً سطراً</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div style="display:grid;gap:16px">
+        <div class="block">
+          <h3>المفاهيم</h3>
+          <ul>
+            <li>نموذج تنفيذ بايثون (سطراً بسطر، سلوك زمن التشغيل)</li>
+            <li>المتغيرات، الأنواع، وتحويل الأنواع</li>
+            <li>الإدخال والإخراج (<code>input</code>, <code>print</code>)</li>
+            <li>أساسيات معالجة النصوص</li>
+            <li>عقلية التصحيح: قراءة الأخطاء بدل التخمين</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>أسلوب التدريس</h3>
+          <ul>
+            <li>برمجة حيّة أولاً، والشرح ثانياً</li>
+            <li>كسر الكود عمداً وإصلاحه أمام الطلاب</li>
+            <li>قراءة رسائل الخطأ ذهنياً بصوت واضح</li>
+            <li>الحد الأدنى من الشرائح</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="block idea">
+          <h3>الفكرة الجوهرية</h3>
+          <p>الكود يُنفَّذ، لا يُقرأ كاللغة الإنجليزية.</p>
+        </div>
+        <div class="block">
+          <h3>المشروع الصغير</h3>
+          <span class="mini">⌨︎ مولّد قصص تفاعلي عبر سطر الأوامر (Mad Libs)</span>
+        </div>
+        <div class="block">
+          <h3>المهارة الخفية</h3>
+          <p style="margin:0;color:#d8d8e0;font-size:15px">التصالح مع الفشل وأخطاء التركيب وزمن التشغيل.</p>
+        </div>
+        <div class="block tone">
+          <h3>النبرة</h3>
+          <p>«أنت لا تخمّن ما تفعله بايثون. أنت تُلاحظه.»</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 2 -->
+  <section class="day">
+    <div class="day-head">
+      <div class="badge">٢</div>
+      <div>
+        <h2>التحكّم في التدفّق كأنظمة قرار</h2>
+        <div class="subtitle">البرامج آلات اتخاذ قرارات، لا مجرد سكربتات</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div style="display:grid;gap:16px">
+        <div class="block">
+          <h3>المفاهيم</h3>
+          <ul>
+            <li><code>if / elif / else</code></li>
+            <li>عوامل المقارنة</li>
+            <li>المنطق البولياني (AND / OR / NOT)</li>
+            <li>حلقات <code>while</code> واستمرار الحالة</li>
+            <li>حلقات <code>for</code> وعقلية التكرار</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>أسلوب التدريس</h3>
+          <ul>
+            <li>تدريس مبني على سيناريوهات (منطق اللعبة = قرارات)</li>
+            <li>اطلب من الطلاب توقّع المخرج قبل التشغيل</li>
+            <li>أدخل «أفخاخ أخطاء» مقصودة: حلقات لا نهائية، فروع غير قابلة للوصول</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="block idea">
+          <h3>الفكرة الجوهرية</h3>
+          <p>إن لم تستطع التنبّؤ بسلوك الكود، فأنت لا تفهمه.</p>
+        </div>
+        <div class="block">
+          <h3>المشروع الصغير</h3>
+          <span class="mini">🎮 لعبة مغامرة نصّية بمنطق متفرّع</span>
+        </div>
+        <div class="block">
+          <h3>المهارة الخفية</h3>
+          <p style="margin:0;color:#d8d8e0;font-size:15px">التفكير بالحالات والانتقالات بينها.</p>
+        </div>
+        <div class="block tone">
+          <h3>النبرة</h3>
+          <p>«إذا لم تتنبّأ به، فأنت لا تفهمه.»</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 3 -->
+  <section class="day">
+    <div class="day-head">
+      <div class="badge">٣</div>
+      <div>
+        <h2>الدوال والتفكيك — بداية التفكير المنظومي</h2>
+        <div class="subtitle">التعقيد يُدار بالتفكيك، لا بالذكاء الفردي</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div style="display:grid;gap:16px">
+        <div class="block">
+          <h3>المفاهيم</h3>
+          <ul>
+            <li>الدوال: التعريف، البارامترات، القيم المرجعة</li>
+            <li>النطاق: محلي مقابل عام</li>
+            <li>التفكير المعياري وتجزئة المشكلات</li>
+            <li>تصميم منطق قابل لإعادة الاستخدام</li>
+          </ul>
+        </div>
+        <div class="block warn">
+          <h3>الترقية الجوهرية</h3>
+          <ul>
+            <li>إعادة هيكلة سكربت فوضوي إلى دوال منظَّمة</li>
+            <li>إعادة كتابة الطلاب لكودهم مرّتين</li>
+            <li>منع نسخ الحلول الجاهزة</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="block idea">
+          <h3>الفكرة الجوهرية</h3>
+          <p>إذا لم يكن كودك قابلاً لإعادة الاستخدام، فهو غير منتهٍ.</p>
+        </div>
+        <div class="block">
+          <h3>المشروع الصغير</h3>
+          <span class="mini">🔐 مولّد كلمات مرور + مقيِّم لقوّتها (نسخة معيارية)</span>
+        </div>
+        <div class="block">
+          <h3>المهارة الخفية</h3>
+          <p style="margin:0;color:#d8d8e0;font-size:15px">فصل الاهتمامات (Separation of Concerns).</p>
+        </div>
+        <div class="block tone">
+          <h3>النبرة</h3>
+          <p>«إذا لم يكن كودك قابلاً لإعادة الاستخدام، فهو غير منتهٍ.»</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 4 -->
+  <section class="day">
+    <div class="day-head">
+      <div class="badge">٤</div>
+      <div>
+        <h2>هياكل البيانات والاستمرارية — طبقة الواقع</h2>
+        <div class="subtitle">البيانات ليست مؤقّتة — الأنظمة يجب أن تحفظ حالتها</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div style="display:grid;gap:16px">
+        <div class="block">
+          <h3>المفاهيم</h3>
+          <ul>
+            <li>القوائم مقابل القواميس: متى ولماذا</li>
+            <li>الهياكل المتداخلة</li>
+            <li>القراءة والكتابة في الملفات (<code>open</code>, <code>with</code>)</li>
+            <li>تسلسل JSON وفك تسلسله</li>
+            <li>أساسيات نمذجة البيانات</li>
+          </ul>
+        </div>
+        <div class="block warn">
+          <h3>الترقية الجوهرية</h3>
+          <ul>
+            <li>عقلية التحقّق من البيانات</li>
+            <li>المفاتيح المفقودة</li>
+            <li>البيانات التالفة</li>
+            <li>الحالات الفارغة</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="block idea">
+          <h3>الفكرة الجوهرية</h3>
+          <p>إذا انكسرت بياناتك، فنظامك مكسور مسبقاً.</p>
+        </div>
+        <div class="block">
+          <h3>المشروع الصغير</h3>
+          <span class="mini">📒 دفتر جهات اتصال (CRUD مع تخزين JSON)</span>
+        </div>
+        <div class="block">
+          <h3>المهارة الخفية</h3>
+          <p style="margin:0;color:#d8d8e0;font-size:15px">التفكير بسجلات منظَّمة بدل المتغيرات المتفرّقة.</p>
+        </div>
+        <div class="block tone">
+          <h3>النبرة</h3>
+          <p>«تعامل مع JSON كأنه قاعدة بيانات مصغّرة — افحصها، اكسرها، ثم أصلحها.»</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 5 -->
+  <section class="day">
+    <div class="day-head">
+      <div class="badge">٥</div>
+      <div>
+        <h2>الـ APIs والبيانات غير الموثوقة — طبقة التكامل مع العالم</h2>
+        <div class="subtitle">البيانات الخارجية غير موثوقة دائماً</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div style="display:grid;gap:16px">
+        <div class="block">
+          <h3>المفاهيم</h3>
+          <ul>
+            <li>أساسيات HTTP: نموذج الطلب والاستجابة</li>
+            <li>طلبات GET باستخدام <code>requests</code></li>
+            <li>قراءة JSON من APIs خارجية</li>
+            <li>الوعي بالتأخّر (latency) واحتمالات الفشل</li>
+            <li>البرمجة الدفاعية (ترقية مهمة)</li>
+          </ul>
+        </div>
+        <div class="block warn">
+          <h3>الإضافات الإلزامية</h3>
+          <ul>
+            <li>الـ API قد يفشل</li>
+            <li>قد تختفي بعض الحقول</li>
+            <li>قد تتغيّر بنية الاستجابة</li>
+            <li>تقديم القيم الاحتياطية و<code>try/except</code> (استخدام خفيف)</li>
+          </ul>
+        </div>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="block idea">
+          <h3>الفكرة الجوهرية</h3>
+          <p>لا تثق بأي نظام خارجي. تحقّق دائماً.</p>
+        </div>
+        <div class="block">
+          <h3>المشروع الصغير</h3>
+          <span class="mini">🌦 متعقّب طقس باستخدام Open-Meteo API</span>
+        </div>
+        <div class="block">
+          <h3>المهارة الخفية</h3>
+          <p style="margin:0;color:#d8d8e0;font-size:15px">إدراك حدود الثقة بين الأنظمة.</p>
+        </div>
+        <div class="block tone">
+          <h3>النبرة</h3>
+          <p>«لا تثق بنظام خارجي أبداً. تحقّق ثم تحقّق.»</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 6 -->
+  <section class="day">
+    <div class="day-head">
+      <div class="badge">٦</div>
+      <div>
+        <h2>أول نظام ذكاء اصطناعي — وليس «ذكاءً سحرياً»</h2>
+        <div class="subtitle">LLM ليس مساعداً ذكياً، بل مولِّد نصّ احتمالي يجب التحكّم به</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div style="display:grid;gap:16px">
+        <div class="block">
+          <h3>المفاهيم</h3>
+          <ul>
+            <li>الـ LLMs كمولِّدات نص احتمالية</li>
+            <li>بنية الـ Prompt: تعليمات + سياق + قيود</li>
+            <li>استخدام مفاتيح الـ API ومتغيرات البيئة</li>
+            <li>توقّع مخرجات منظَّمة بصيغة JSON</li>
+            <li>التحقّق من المخرجات (مهم جداً)</li>
+            <li>التعامل مع الاستجابات الفاشلة وفكرة إعادة المحاولة</li>
+          </ul>
+        </div>
+        <div class="block warn">
+          <h3>تصحيح حرج</h3>
+          <p style="margin:0 0 10px;color:#fbd292;font-weight:600">لا تُدرِّس:</p>
+          <ul><li>«الـ LLMs مساعدات ذكية»</li></ul>
+          <p style="margin:14px 0 6px;color:#fbd292;font-weight:600">بل علِّم:</p>
+          <ul><li>«الـ LLMs مولِّدات غير مستقرّة يجب التحكّم بها.»</li></ul>
+        </div>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="block idea">
+          <h3>الفكرة الجوهرية</h3>
+          <p>الذكاء الاصطناعي مجرّد نظام خارجي آخر غير موثوق.</p>
+        </div>
+        <div class="block">
+          <h3>المشروع الختامي</h3>
+          <span class="mini">🍳 مولّد وصفات ذكي مدعوم بـ LLM</span>
+          <ul style="margin-top:12px">
+            <li>تحليل المخرج (parse)</li>
+            <li>التحقّق من البنية</li>
+            <li>التعامل مع الاستجابات المشوَّهة</li>
+          </ul>
+        </div>
+        <div class="block tone">
+          <h3>النبرة</h3>
+          <p>«الذكاء الاصطناعي ليس سحراً. إنه مخرَج يحتاج إلى ضبط.»</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">AIPY 1100 — Zero to First AI System · Python Foundations &amp; Applied Intelligence</div>
+</div>
+</body>
+</html>
